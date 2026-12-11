@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up - StockWise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <a class="brand" href="index.html">StockWise</a>
+    <div class="card">
+      <h2>Create your account</h2>
+      <p class="form-note" style="margin-bottom:var(--sp-4)">Register your shop to start managing orders offline.</p>
+      <form id="signup-form" novalidate>
+        <div class="form-error" id="form-error"></div>
+        <div class="field">
+          <label for="shop-name">Shop name</label>
+          <input class="input" id="shop-name" type="text" autocomplete="organization" required>
+        </div>
+        <div class="field">
+          <label for="owner-name">Owner name</label>
+          <input class="input" id="owner-name" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input class="input" id="phone" type="tel" inputmode="tel" placeholder="e.g. 0755 123 456" autocomplete="tel" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" type="password" autocomplete="new-password" required>
+          <p class="hint">At least 6 characters.</p>
+        </div>
+        <div class="field">
+          <label for="confirm">Confirm password</label>
+          <input class="input" id="confirm" type="password" autocomplete="new-password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Sign up</button>
+      </form>
+      <p class="form-note" style="margin-top:var(--sp-4);text-align:center">
+        Already have an account? <a href="login.html">Log in</a>
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { signup } from './js/auth.js';
+
+    const form = document.getElementById('signup-form');
+    const err = document.getElementById('form-error');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const shopName = document.getElementById('shop-name').value.trim();
+      const ownerName = document.getElementById('owner-name').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      const confirm = document.getElementById('confirm').value;
+
+      if (!shopName || !ownerName || !phone || !password) {
+        err.textContent = 'Please fill in all fields.';
+        return;
+      }
+      if (!/^[+\d][\d\s-]{6,}$/.test(phone)) {
+        err.textContent = 'Enter a valid phone number (digits, spaces or dashes).';
+        return;
+      }
+      if (password.length < 6) {
+        err.textContent = 'Password must be at least 6 characters.';
+        return;
+      }
+      if (password !== confirm) {
+        err.textContent = 'Passwords do not match.';
+        return;
+      }
+
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Creating account…';
+      try {
+        await signup({ shopName, ownerName, phone, password });
+        location.href = 'dashboard.html';
+      } catch (ex) {
+        err.textContent = ex.message || 'Sign up failed. Please try again.';
+        btn.disabled = false;
+        btn.textContent = 'Sign up';
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StockWise - Orders & stock, even offline</title>
+  <meta name="description" content="StockWise helps hardware shops manage orders and stock even when there is no internet.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="landing-header">
+    <span class="brand">StockWise</span>
+    <div class="actions">
+      <a class="btn btn-ghost" href="login.html">Log in</a>
+      <a class="btn btn-primary" href="signup.html">Sign up</a>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Run your shop, even without internet</h1>
+    <p class="lead">StockWise keeps your orders and stock records on your phone.
+      Everything keeps working offline and syncs automatically when the network returns.</p>
+    <p style="margin-top:var(--sp-4)">
+      <a class="btn btn-primary" href="signup.html">Create free account</a>
+    </p>
+  </section>
+
+  <section class="features">
+    <div class="card feature">
+      <h3>Works offline</h3>
+      <p>Take orders and update stock with no connection. Your data stays on the device and syncs later.</p>
+    </div>
+    <div class="card feature">
+      <h3>Sales history</h3>
+      <p>Every order is saved with date, customer and payment status, ready to review any time.</p>
+    </div>
+    <div class="card feature">
+      <h3>Stock recommendations</h3>
+      <p>See expected demand and suggested reorder quantities so you never run out of fast-moving items.</p>
+    </div>
+  </section>
+
+  <section class="steps">
+    <h2>How it works</h2>
+    <ol>
+      <li><strong>Sign up</strong> with your shop name and phone number.</li>
+      <li><strong>Add your products</strong> once, with prices and stock levels.</li>
+      <li><strong>Create orders</strong> any time. Stock updates automatically and records sync when you are back online.</li>
+    </ol>
+  </section>
+
+  <footer class="landing-footer">
+    StockWise &middot; Built for hardware shops
+  </footer>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () =>
+        navigator.serviceWorker.register('sw.js').catch(() => {}));
+    }
+  </script>
+</body>
+</html>

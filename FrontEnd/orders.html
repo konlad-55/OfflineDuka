@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders - StockWise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="main">
+    <div class="toolbar">
+      <input class="input" id="search" type="search" placeholder="Search customer or item…" aria-label="Search orders">
+      <input class="input" id="date-filter" type="date" aria-label="Filter by date">
+      <select class="input" id="status-filter" aria-label="Filter by status">
+        <option value="">All statuses</option>
+        <option>Pending</option>
+        <option>Completed</option>
+        <option>Cancelled</option>
+      </select>
+    </div>
+    <div id="list"><p class="form-note">Loading…</p></div>
+  </main>
+  <script type="module" src="js/orders.js"></script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products - StockWise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <main id="main">
+    <div class="toolbar">
+      <input class="input" id="search" type="search" placeholder="Search products…" aria-label="Search products">
+      <button class="btn btn-primary" id="add-btn">+ Add product</button>
+    </div>
+    <div id="form-wrap" hidden></div>
+    <div id="list"><p class="form-note">Loading…</p></div>
+  </main>
+  <script type="module" src="js/products.js"></script>
+</body>
+</html>

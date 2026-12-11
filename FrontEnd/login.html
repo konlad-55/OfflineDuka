@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Log in - StockWise</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="auth-wrap">
+    <a class="brand" href="index.html">StockWise</a>
+    <div class="card">
+      <h2>Log in</h2>
+      <div id="offline-note" class="badge badge-amber" style="display:none;margin-bottom:var(--sp-3)">Working offline — you can view saved data</div>
+      <form id="login-form" novalidate>
+        <div class="form-error" id="form-error"></div>
+        <div class="field">
+          <label for="phone">Phone number</label>
+          <input class="input" id="phone" type="tel" inputmode="tel" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input class="input" id="password" type="password" autocomplete="current-password" required>
+        </div>
+        <button class="btn btn-primary btn-block" type="submit">Log in</button>
+      </form>
+      <p class="form-note" style="margin-top:var(--sp-4);text-align:center">
+        No account? <a href="signup.html">Sign up</a>
+      </p>
+    </div>
+  </div>
+
+  <script type="module">
+    import { login } from './js/auth.js';
+    import { isOnline } from './js/ui.js';
+
+    if (!isOnline()) {
+      document.getElementById('offline-note').style.display = 'inline-flex';
+    }
+
+    const form = document.getElementById('login-form');
+    const err = document.getElementById('form-error');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      err.textContent = '';
+      const phone = document.getElementById('phone').value.trim();
+      const password = document.getElementById('password').value;
+      if (!phone || !password) {
+        err.textContent = 'Enter your phone number and password.';
+        return;
+      }
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Logging in…';
+      try {
+        await login(phone, password);
+        location.href = 'dashboard.html';
+      } catch (ex) {
+        err.textContent = ex.message || 'Login failed. Check your details and try again.';
+        btn.disabled = false;
+        btn.textContent = 'Log in';
+      }
+    });
+  </script>
+</body>
+</html>
